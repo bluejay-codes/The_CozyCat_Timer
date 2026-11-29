@@ -5,6 +5,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Gaegu&display=swap');
 
+/*whole site specific */ 
 body {
     background: #EAD5BC;
     min-height: 100vh;
@@ -17,8 +18,8 @@ body {
     justify-content: center;
     padding-right: 3.5em;
     padding-left: 3.5em;
-    
 }
+
 h1{
     font-family: Gaegu, sans-serif;
     color: #1A2A3A;
@@ -45,6 +46,8 @@ a:hover {
     color:#1A2A3A;
     text-decoration: underline;
 }
+
+/* for index.html */
 
 label{
     display: block;

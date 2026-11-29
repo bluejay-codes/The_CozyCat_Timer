@@ -42,12 +42,15 @@
 
           <div class="input-row">
             <label for="musicInput">Youtube URL</label>
-            <input type="text" id="musicInput">
-            <button type="button" id="submit-btn">Submit</button>
+            <input type="text" id="ytUrlInput" placeholder="Paste Youtube URL here">
+            <button type="button" id="loadBtn">Load Video</button>
           </div>
+        
         </div>
 
-        <audio id="player" src="audio.mp3"></audio>
+        <div id="player-wrapper">
+          <div id="player"></div>
+        </div>
 
         <div class="controls">
           <button type="button" id="playBtn" aria-label="Play" aria-pressed="false">
