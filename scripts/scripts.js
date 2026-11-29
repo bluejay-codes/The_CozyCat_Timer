@@ -124,56 +124,76 @@ let player;
       player = new YT.Player('player', {
         height: '200',
         width: '356',
-        videoId: 'jfKfPfyJRdk', // Default: Lofi Girl
+        videoId: 'jfKfPfyJRdk',
         playerVars: { 'playsinline': 1, 'controls': 1 }
       });
     }
 
-     // Extract Video ID from standard, short, or embed YouTube URLs
-    function extractVideoID(url) {
-      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
-      const match = url.match(regExp);
-      if (match && match[1]) return match[1];
-      // Allow pasting raw 11-character video IDs directly
-      if (url.trim().length === 11) return url.trim();
-      return null;
+    // Parses video ID, playlist ID, and starting track index from any YouTube URL
+    function parseYouTubeUrl(input) {
+      try {
+        const url = new URL(input);
+        const listId = url.searchParams.get('list');
+        // Handle playlist index (YouTube URLs are 1-based; IFrame API is 0-based)
+        const rawIndex = parseInt(url.searchParams.get('index'), 10);
+        const index = !isNaN(rawIndex) && rawIndex > 0 ? rawIndex - 1 : 0;
+
+        let videoId = url.searchParams.get('v');
+        if (!videoId && url.hostname === 'youtu.be') {
+          videoId = url.pathname.slice(1);
+        } else if (!videoId && url.pathname.startsWith('/embed/')) {
+          videoId = url.pathname.split('/')[2];
+        }
+        return { videoId, listId, index };
+         } catch (e) {
+        return null;
+      }
     }
-
+// Load custom video or playlist
     document.getElementById('loadBtn').addEventListener('click', () => {
-      const url = document.getElementById('ytUrlInput').value;
-      const videoId = extractVideoID(url);
+      const rawUrl = document.getElementById('ytUrl').value.trim();
+      const media = parseYouTubeUrl(rawUrl);
 
-       if (videoId && player && player.cueVideoById) {
-        // cueVideoById loads the thumbnail without auto-playing until Start is clicked
-        player.cueVideoById(videoId);
-        playerWrapper.classList.remove('hidden-focus');
+      if (!media || !player) {
+        alert("Please enter a valid YouTube URL.");
+        return;
+      }
+
+     if (media.listId && player.cuePlaylist) {
+        // Loads full playlist URLs or video links that belong to a playlist
+        player.cuePlaylist({
+          listType: 'playlist',
+          list: media.listId,
+          index: media.index
+        });
+      } else if (media.videoId && player.cueVideoById) {
+        player.cueVideoById(media.videoId);
       } else {
-        alert("Please enter a valid YouTube link or 11-character Video ID.");
+        alert("Could not find a valid video or playlist ID in that link.");
       }
     });
-
+    
     function updateDisplay() {
       const mins = Math.floor(timeLeft / 60).toString().padStart(2, '0');
       const secs = (timeLeft % 60).toString().padStart(2, '0');
       document.getElementById('timer').textContent = `${mins}:${secs}`;
     }
 
-     document.getElementById('startBtn').addEventListener('click', () => {
+    document.getElementById('startBtn').addEventListener('click', () => {
       if (timerInterval) return;
 
-      // Hide video visually and start audio
-      playerWrapper.classList.add('hidden-focus');
+      playerWrapper.classList.add('hidden-player');
       if (player && player.playVideo) player.playVideo();
-       timerInterval = setInterval(() => {
+
+      timerInterval = setInterval(() => {
         if (timeLeft > 0) {
           timeLeft--;
           updateDisplay();
         } else {
           clearInterval(timerInterval);
           timerInterval = null;
+          playerWrapper.classList.remove('hidden-player');
           if (player && player.pauseVideo) player.pauseVideo();
-          // Reveal video again when timer ends
-          playerWrapper.classList.remove('hidden-focus');
           alert("Focus session complete!");
         }
       }, 1000);
@@ -182,9 +202,8 @@ let player;
     document.getElementById('pauseBtn').addEventListener('click', () => {
       clearInterval(timerInterval);
       timerInterval = null;
+      playerWrapper.classList.remove('hidden-player');
       if (player && player.pauseVideo) player.pauseVideo();
-      // Reveal video when paused so user can scrub or adjust volume
-      playerWrapper.classList.remove('hidden-focus');
     });
 
     document.getElementById('resetBtn').addEventListener('click', () => {
@@ -192,6 +211,14 @@ let player;
       timerInterval = null;
       timeLeft = 25 * 60;
       updateDisplay();
+      playerWrapper.classList.remove('hidden-player');
       if (player && player.stopVideo) player.stopVideo();
-      playerWrapper.classList.remove('hidden-focus');
     });
+
+    
+    
+
+
+
+
+    
