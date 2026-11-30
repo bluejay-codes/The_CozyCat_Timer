@@ -4,6 +4,13 @@ const submitBtn = document.getElementById("submit-btn");
 const taskInput = document.getElementById("task");
 const taskData = [];
 
+if (taskInput) {
+    taskInput.value = localStorage.getItem("taskDescription") || "";
+    taskInput.addEventListener("input", () => {
+        localStorage.setItem("taskDescription", taskInput.value);
+    });
+}
+
 if (submitBtn && taskInput) {
     submitBtn.addEventListener("click", () => {
         if (taskInput.value.trim()) {
@@ -16,6 +23,9 @@ if (submitBtn && taskInput) {
 let totalSeconds = (Number(localStorage.getItem("focusMinutes")) || 15) * 60;
 let remainingSeconds = totalSeconds;
 let timerInterval = null;
+let player = null;
+let playerReady = false;
+let pendingMusicAction = null;
 
 const timerDisplay = document.getElementById("timer");
 const progressBar = document.getElementById("progress-bar");
@@ -61,6 +71,7 @@ function startTimer() {
             clearInterval(timerInterval);
             timerInterval = null;
             localStorage.setItem("timerRunning", "false");
+            pauseMusic();
             alert("Task Completed!");
         }
     }, 250);
@@ -79,6 +90,32 @@ function resetTimer() {
     pauseTimer();
     remainingSeconds = totalSeconds;
     updateDisplay();
+}
+
+function playMusic() {
+    if (!playerReady) {
+        pendingMusicAction = "play";
+        return;
+    }
+    if (player.playVideo) player.playVideo();
+}
+
+function pauseMusic() {
+    if (!playerReady) {
+        pendingMusicAction = "pause";
+        return;
+    }
+    if (player.pauseVideo) player.pauseVideo();
+}
+
+function restartMusic(shouldPlay) {
+    if (!playerReady) {
+        pendingMusicAction = shouldPlay ? "restart-and-play" : "restart";
+        return;
+    }
+    if (player.pauseVideo) player.pauseVideo();
+    if (player.seekTo) player.seekTo(0, true);
+    if (shouldPlay && player.playVideo) player.playVideo();
 }
 
 document.querySelectorAll(".timer button, #focus-duration-options button").forEach((button) => {
@@ -110,11 +147,23 @@ document.querySelectorAll(".timer button, #focus-duration-options button").forEa
 if (startBtn) {
     startBtn.addEventListener("click", () => {
         startTimer();
-        if (player && player.playVideo) player.playVideo();
+        playMusic();
     });
 }
-if (pauseBtn) pauseBtn.addEventListener("click", pauseTimer);
-if (resetBtn) resetBtn.addEventListener("click", resetTimer);
+if (pauseBtn) {
+    pauseBtn.addEventListener("click", () => {
+        pauseTimer();
+        pauseMusic();
+    });
+}
+if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+        const wasRunning = timerInterval !== null;
+        resetTimer();
+        restartMusic(wasRunning);
+        if (wasRunning) startTimer();
+    });
+}
 
 const onTimerPage = Boolean(document.querySelector(".timer"));
 if (!onTimerPage) {
@@ -142,8 +191,6 @@ const defaultVideoId = "jfKfPfyJRdk";
 const playerElement = document.getElementById("player");
 const loadVideoBtn = document.getElementById("loadBtn");
 const youtubeUrlInput = document.getElementById("ytUrlInput");
-let player = null;
-let playerReady = false;
 
 function parseYouTubeUrl(input) {
     try {
@@ -231,6 +278,15 @@ if (playerElement) {
                         if (savedVideoId || savedPlaylistId) {
                             loadMusic(getSavedMusic(), false);
                         }
+                    }
+
+                    if (pendingMusicAction) {
+                        const action = pendingMusicAction;
+                        pendingMusicAction = null;
+                        if (action === "play") playMusic();
+                        if (action === "pause") pauseMusic();
+                        if (action === "restart") restartMusic(false);
+                        if (action === "restart-and-play") restartMusic(true);
                     }
                 }
             }
