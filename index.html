@@ -40,11 +40,12 @@
         <div id="timer" class="timer-display">15:00</div>
 
         <div class="inputs">
-          <div class="input-row">
-            <label for="task">What is your task?</label>
-            <input type="text" id="task">
-            <button type="button" id="submit-btn">Submit</button>
-          </div>
+          <form class="input-row" id="task-form">
+            <label for="task">What do you want to focus on?</label>
+            <input type="text" id="task" placeholder="Add a focus item" required>
+            <button type="submit" id="submit-btn">Add</button>
+          </form>
+          <ul class="task-list" id="task-list" aria-label="Focus checklist" aria-live="polite"></ul>
 
           <div class="input-row">
             <label for="ytUrlInput">Youtube URL</label>

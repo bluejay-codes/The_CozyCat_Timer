@@ -1,24 +1,62 @@
 /* for the focus timer */
 
-const submitBtn = document.getElementById("submit-btn");
+const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task");
-const taskData = [];
+const taskList = document.getElementById("task-list");
+const savedFocusTasks = localStorage.getItem("focusTasks");
+const legacyTask = localStorage.getItem("taskDescription")?.trim();
+const focusTasks = savedFocusTasks
+    ? JSON.parse(savedFocusTasks)
+    : legacyTask
+        ? [legacyTask]
+        : [];
 
-if (taskInput) {
-    taskInput.value = localStorage.getItem("taskDescription") || "";
-    taskInput.addEventListener("input", () => {
-        localStorage.setItem("taskDescription", taskInput.value);
+if (!Array.isArray(focusTasks) || !focusTasks.every((task) => typeof task === "string")) {
+    throw new Error("Saved focus checklist is invalid.");
+}
+
+localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
+localStorage.removeItem("taskDescription");
+
+function renderFocusTasks() {
+    if (!taskList) return;
+    taskList.replaceChildren();
+
+    focusTasks.forEach((task, index) => {
+        const item = document.createElement("li");
+        const label = document.createElement("label");
+        const checkbox = document.createElement("input");
+        const text = document.createElement("span");
+
+        checkbox.type = "checkbox";
+        checkbox.addEventListener("change", () => {
+            focusTasks.splice(index, 1);
+            localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
+            renderFocusTasks();
+        });
+
+        text.textContent = task;
+        label.append(checkbox, text);
+        item.append(label);
+        taskList.append(item);
     });
 }
 
-if (submitBtn && taskInput) {
-    submitBtn.addEventListener("click", () => {
-        if (taskInput.value.trim()) {
-            taskData.push(taskInput.value.trim());
-            console.log(taskData);
-        }
+if (taskForm && taskInput) {
+    taskForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const task = taskInput.value.trim();
+        if (!task) return;
+
+        focusTasks.push(task);
+        localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
+        renderFocusTasks();
+        taskInput.value = "";
+        taskInput.focus();
     });
 }
+
+renderFocusTasks();
 
 let totalSeconds = (Number(localStorage.getItem("focusMinutes")) || 15) * 60;
 let remainingSeconds = totalSeconds;
