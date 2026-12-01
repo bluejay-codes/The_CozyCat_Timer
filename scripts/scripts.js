@@ -165,19 +165,16 @@ document.querySelectorAll(".timer button, #focus-duration-options button").forEa
 
         if (focusDurationOptions) {
             pauseTimer();
-            startTimer();
-            localStorage.setItem("startMusicOnReturn", "true");
+            pauseMusic();
+            updateDisplay();
+            localStorage.removeItem("startMusicOnReturn");
             focusDurationOptions.hidden = true;
-            if (playerReady) {
-                localStorage.removeItem("startMusicOnReturn");
-                loadMusic(getSavedMusic(), true);
-            }
             return;
         }
 
-        localStorage.setItem("timerRunning", "true");
-        localStorage.setItem("timerEndTime", String(Date.now() + totalSeconds * 1000));
-        localStorage.setItem("startMusicOnReturn", "true");
+        localStorage.setItem("timerRunning", "false");
+        localStorage.removeItem("timerEndTime");
+        localStorage.removeItem("startMusicOnReturn");
         window.location.href = "index.html";
     });
 });
@@ -307,15 +304,11 @@ if (playerElement) {
             events: {
                 onReady: () => {
                     playerReady = true;
-                    if (localStorage.getItem("startMusicOnReturn") === "true") {
-                        localStorage.removeItem("startMusicOnReturn");
-                        loadMusic(getSavedMusic(), true);
-                    } else {
-                        const savedVideoId = localStorage.getItem("musicVideoId");
-                        const savedPlaylistId = localStorage.getItem("musicPlaylistId");
-                        if (savedVideoId || savedPlaylistId) {
-                            loadMusic(getSavedMusic(), false);
-                        }
+                    localStorage.removeItem("startMusicOnReturn");
+                    const savedVideoId = localStorage.getItem("musicVideoId");
+                    const savedPlaylistId = localStorage.getItem("musicPlaylistId");
+                    if (savedVideoId || savedPlaylistId) {
+                        loadMusic(getSavedMusic(), false);
                     }
 
                     if (pendingMusicAction) {
