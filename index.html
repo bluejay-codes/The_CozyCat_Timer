@@ -24,6 +24,7 @@
 
     <div class="container">
       <img class="container_image" src="images/Dream 4.gif">
+      
       <div class="options">
         <div class="time">
           <a class="time-selection" href="timer.html">
@@ -46,8 +47,16 @@
             <input type="text" id="ytUrlInput" placeholder="Paste Youtube URL here" autocomplete="off">
             <button type="button" id="loadBtn">Load Video</button>
           </div>
-        
-        </div>
+          
+          <div class="input-row">
+            <label for="selectMusic">Select a Playlist instead!</label>
+            <select id="selectMusic">
+              <option value="">-- Choose a Playlist --</option>
+              <option value="https://youtu.be/dVtT1CznO6M?si=f565PE5a0G_TWrmx">Guitar</option>
+              <option value="https://youtu.be/AsqyGaCT9wc?si=u1_AAjPbVjKgLz8L">Jazz</option>
+              <option value="https://youtu.be/JA8rNFTpIdo?si=V3G4UybNkYBQIQ5a">Fusion</option>
+            </select>
+          </div>
 
         <div id="player-wrapper" aria-hidden="true">
           <div id="player"></div>
@@ -66,6 +75,7 @@
           </button>
         </div>
       </div>
+    </div>
     </div>
 
     <div class="progress-container">

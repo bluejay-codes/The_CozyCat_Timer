@@ -214,6 +214,7 @@ const defaultVideoId = "jfKfPfyJRdk";
 const playerElement = document.getElementById("player");
 const loadVideoBtn = document.getElementById("loadBtn");
 const youtubeUrlInput = document.getElementById("ytUrlInput");
+const musicSelect = document.getElementById("selectMusic");
 localStorage.removeItem("musicVideoId");
 localStorage.removeItem("musicPlaylistId");
 localStorage.removeItem("musicPlaylistIndex");
@@ -281,6 +282,21 @@ if (loadVideoBtn && youtubeUrlInput) {
         const media = parseYouTubeUrl(youtubeUrlInput.value.trim());
         if (!media) {
             alert("Please enter a valid YouTube video or playlist URL.");
+            return;
+        }
+
+        saveMusic(media);
+        loadMusic(media, false);
+    });
+}
+
+if (musicSelect) {
+    musicSelect.addEventListener("change", () => {
+        const media = parseYouTubeUrl(musicSelect.value);
+        if (!media) {
+            if (musicSelect.value) {
+                alert("Please select a valid YouTube video or playlist URL.");
+            }
             return;
         }
 
