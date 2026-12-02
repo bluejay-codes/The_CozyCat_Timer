@@ -155,6 +155,10 @@ img{
     width: 65%;
 }
 
+.container_image {
+    width: 80%;
+}
+
 .progress-container{
     width: 65%;
     height: 12px;
@@ -222,8 +226,7 @@ img{
     gap: 2em;
 }
 
-.timer button.active,
-.focus-duration-options button.active {
+.timer button.active {
     background-color:#3c0d09;
 }
 
