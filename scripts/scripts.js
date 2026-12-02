@@ -231,6 +231,11 @@ const defaultVideoId = "jfKfPfyJRdk";
 const playerElement = document.getElementById("player");
 const loadVideoBtn = document.getElementById("loadBtn");
 const youtubeUrlInput = document.getElementById("ytUrlInput");
+localStorage.removeItem("musicVideoId");
+localStorage.removeItem("musicPlaylistId");
+localStorage.removeItem("musicPlaylistIndex");
+
+if (youtubeUrlInput) youtubeUrlInput.value = "";
 
 function parseYouTubeUrl(input) {
     try {
@@ -253,9 +258,9 @@ function parseYouTubeUrl(input) {
 }
 
 function saveMusic(media) {
-    localStorage.setItem("musicVideoId", media.videoId || "");
-    localStorage.setItem("musicPlaylistId", media.listId || "");
-    localStorage.setItem("musicPlaylistIndex", String(media.index));
+    sessionStorage.setItem("musicVideoId", media.videoId || "");
+    sessionStorage.setItem("musicPlaylistId", media.listId || "");
+    sessionStorage.setItem("musicPlaylistIndex", String(media.index));
 }
 
 function loadMusic(media, autoplay) {
@@ -282,9 +287,9 @@ function loadMusic(media, autoplay) {
 
 function getSavedMusic() {
     return {
-        videoId: localStorage.getItem("musicVideoId") || defaultVideoId,
-        listId: localStorage.getItem("musicPlaylistId") || "",
-        index: Number(localStorage.getItem("musicPlaylistIndex")) || 0
+        videoId: sessionStorage.getItem("musicVideoId") || defaultVideoId,
+        listId: sessionStorage.getItem("musicPlaylistId") || "",
+        index: Number(sessionStorage.getItem("musicPlaylistIndex")) || 0
     };
 }
 
@@ -312,8 +317,8 @@ if (playerElement) {
                 onReady: () => {
                     playerReady = true;
                     localStorage.removeItem("startMusicOnReturn");
-                    const savedVideoId = localStorage.getItem("musicVideoId");
-                    const savedPlaylistId = localStorage.getItem("musicPlaylistId");
+                    const savedVideoId = sessionStorage.getItem("musicVideoId");
+                    const savedPlaylistId = sessionStorage.getItem("musicPlaylistId");
                     if (savedVideoId || savedPlaylistId) {
                         loadMusic(getSavedMusic(), false);
                     }
