@@ -131,6 +131,11 @@ button:hover {
     color:#EAD5BC;
 }
 
+button:active {
+    background-color:#e8a94c;
+    color:#1A2A3A;
+}
+
 .controls button{
     background-color:#1A2A3A;
     padding: 0.25em;
@@ -140,6 +145,10 @@ button:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+}
+
+.controls button:active {
+    background-color:#e8a94c;
 }
 
 img{
@@ -213,7 +222,8 @@ img{
     gap: 2em;
 }
 
-.timer button.active {
+.timer button.active,
+.focus-duration-options button.active {
     background-color:#3c0d09;
 }
 

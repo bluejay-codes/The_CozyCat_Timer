@@ -156,12 +156,19 @@ function restartMusic(shouldPlay) {
     if (shouldPlay && player.playVideo) player.playVideo();
 }
 
+function updateFocusButtonStates(minutes = Number(localStorage.getItem("focusMinutes")) || 15) {
+    document.querySelectorAll(".timer button, #focus-duration-options button").forEach((button) => {
+        button.classList.toggle("active", Number(button.dataset.minutes) === minutes);
+    });
+}
+
 document.querySelectorAll(".timer button, #focus-duration-options button").forEach((button) => {
     button.addEventListener("click", () => {
         const minutes = Number(button.dataset.minutes);
         totalSeconds = minutes * 60;
         remainingSeconds = totalSeconds;
         localStorage.setItem("focusMinutes", String(minutes));
+        updateFocusButtonStates(minutes);
 
         if (focusDurationOptions) {
             pauseTimer();
@@ -214,11 +221,9 @@ if (!onTimerPage) {
         updateDisplay();
     }
 } else {
-    document.querySelectorAll(".timer button").forEach((button) => {
-        button.classList.toggle("active", Number(button.dataset.minutes) === Number(localStorage.getItem("focusMinutes")));
-    });
     updateDisplay();
 }
+updateFocusButtonStates();
 
 /* for the YouTube iframe API */
 
@@ -255,6 +260,8 @@ function saveMusic(media) {
 
 function loadMusic(media, autoplay) {
     if (!playerReady) return;
+
+    if (player.stopVideo) player.stopVideo();
 
     if (media.listId) {
         const method = autoplay ? player.loadPlaylist : player.cuePlaylist;
