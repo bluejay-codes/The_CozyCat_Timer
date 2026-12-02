@@ -70,14 +70,6 @@ const progressBar = document.getElementById("progress-bar");
 const startBtn = document.getElementById("playBtn");
 const pauseBtn = document.getElementById("PauseBtn");
 const resetBtn = document.getElementById("resetBtn");
-const focusTimeLink = document.querySelector(".time-selection");
-const focusDurationOptions = document.getElementById("focus-duration-options");
-
-if (focusTimeLink && focusDurationOptions) {
-    focusTimeLink.addEventListener("click", () => {
-        focusDurationOptions.hidden = false;
-    });
-}
 
 function updateDisplay() {
     if (timerDisplay) {
@@ -157,27 +149,18 @@ function restartMusic(shouldPlay) {
 }
 
 function updateFocusButtonStates(minutes = Number(localStorage.getItem("focusMinutes")) || 15) {
-    document.querySelectorAll(".timer button, #focus-duration-options button").forEach((button) => {
+    document.querySelectorAll(".timer button").forEach((button) => {
         button.classList.toggle("active", Number(button.dataset.minutes) === minutes);
     });
 }
 
-document.querySelectorAll(".timer button, #focus-duration-options button").forEach((button) => {
+document.querySelectorAll(".timer button").forEach((button) => {
     button.addEventListener("click", () => {
         const minutes = Number(button.dataset.minutes);
         totalSeconds = minutes * 60;
         remainingSeconds = totalSeconds;
         localStorage.setItem("focusMinutes", String(minutes));
         updateFocusButtonStates(minutes);
-
-        if (focusDurationOptions) {
-            pauseTimer();
-            pauseMusic();
-            updateDisplay();
-            localStorage.removeItem("startMusicOnReturn");
-            focusDurationOptions.hidden = true;
-            return;
-        }
 
         localStorage.setItem("timerRunning", "false");
         localStorage.removeItem("timerEndTime");

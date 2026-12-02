@@ -177,22 +177,6 @@ img{
     transition: width 0.3s ease;
 }
 
-.focus-duration-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
-    margin-top: 1em;
-}
-
-.focus-duration-options[hidden] {
-    display: none;
-}
-
-.focus-duration-options button {
-    font-size: 1.25em;
-    padding: 0.25em 0.5em;
-}
-
 .container {
     display: inline-flex;
     max-width: 100%;
@@ -222,8 +206,9 @@ img{
 
 .timer {
     display: grid;
-    width: 400px;
+    width: 300px;
     gap: 2em;
+    margin-top: 1.5em;
 }
 
 .timer button.active {
