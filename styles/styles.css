@@ -39,11 +39,13 @@ a {
     font-family: Gaegu, sans-serif;
     font-size: 1.5em;
     margin-bottom: 2em;
+    text-align: center;
+    justify-content: center;
 }
 
 a:hover {
     background-color:#C95612;
-    color:#1A2A3A;
+    color:#e8a94c;
     text-decoration: underline;
 }
 
@@ -57,6 +59,7 @@ label{
     font-family: Gaegu, sans-serif;
     color:#1A2A3A;
     cursor: pointer; 
+    text-align: center;
 }
 
 .input-row {
@@ -78,11 +81,12 @@ label{
 
 #selectMusic {
     font-family: Gaegu, sans-serif;
-    background-color:#e8a94c;
-    color:#1A2A3A;
+    background-color:#1A2A3A;
+    color:#e8a94c;
     padding: 0.25em;
     border-radius: 6em;
     font-size: 1.35em;
+    text-align: center;
 }
 
 .task-list {
@@ -124,6 +128,7 @@ input{
     border-radius: 1em;
     padding: 0.5em 0.75em;
     font-size: 1.25em;
+    text-align: center;
 }
 
 button {
@@ -200,6 +205,15 @@ img{
     align-items: right;
 }
 
+.time {
+    display: flex;
+    justify-content: center;
+}
+
+.time-selection {
+    margin-bottom: 0;
+}
+
 .inputs {
     display: flex;
     flex-direction: column;
@@ -208,7 +222,7 @@ img{
 
 .controls {
     display: flex;
-    justify-content: left;
+    justify-content: center;
     gap: 1.25em; 
     margin-top: 1.5em;
 }
@@ -218,6 +232,8 @@ img{
     width: 300px;
     gap: 2em;
     margin-top: 1.5em;
+    display: flex;
+    flex-direction: column;
 }
 
 .timer button.active {
@@ -231,6 +247,7 @@ img{
     font-family: Gaegu, sans-serif;
     font-size: 3em;
     color:#C95612;
+    text-align: center;
 }
 
 #container {
@@ -247,6 +264,7 @@ img{
 
 placeholder {
     color:#e8a94c;
+    text-align: center;
 }
 
 #player-wrapper {
