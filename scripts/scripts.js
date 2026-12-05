@@ -58,7 +58,10 @@ if (taskForm && taskInput) {
 
 renderFocusTasks();
 
+/* for the timer */
+
 let totalSeconds = (Number(localStorage.getItem("focusMinutes")) || 15) * 60;
+let breakSeconds = (Number(localStorage.getItem("breakMinutes")) || 5) * 60;
 let remainingSeconds = totalSeconds;
 let timerInterval = null;
 let player = null;
@@ -105,6 +108,15 @@ function startTimer() {
             alert("Task Completed!");
         }
     }, 250);
+}
+
+function switchToBreak() {
+    totalSeconds = breakSeconds;
+    remainingSeconds = totalSeconds;
+    localStorage.setItem("focusMinutes", String(breakSeconds / 60));
+    updateFocusButtonStates(breakSeconds / 60);
+    startTimer();
+    playMusic();
 }
 
 function pauseTimer() {

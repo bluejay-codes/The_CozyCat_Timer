@@ -31,7 +31,7 @@ h1{
 }
 
 a {
-    background-color: #1A2A3A;
+    background-color: #0d2945;
     color:#EAD5BC;
     border-radius: 1em;
     padding: 0.5em 0.75em;
@@ -65,8 +65,8 @@ label{
 }
 
 input{
-    background-color:#e8a94c;
-    color:#EAD5BC;
+    background-color:#c76921;
+    color:#123557;
     font-family: Gaegu, sans-serif;
     border-radius: 1em;
     padding: 0.5em 0.75em;
@@ -79,8 +79,8 @@ button {
     font-size: 3em;
     border-radius: 1em;
     padding: 0.5em 0.75em;
-    background-color:#C95612;
-    color:#EAD5BC;
+    background-color:#c76921;
+    color:#1A2A3A;
 }
      
 button:hover {
@@ -93,6 +93,13 @@ button:active {
     color:#1A2A3A;
 }
 
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 0.75em;
+    width: 100%;
+}
+
 .navigation a{
     display: inline-flex;
     align-items: center;
@@ -100,8 +107,8 @@ button:active {
     gap: 0.75em;
     border-radius: 1em;
     padding: 0.5em 0.75em;
-    background-color:#e8a94c;
-    color:#3c0d09;
+    background-color:#c76921;
+    color:#123557;
 }
 /* for index.html */
 
@@ -124,8 +131,8 @@ button:active {
 
 #selectMusic {
     font-family: Gaegu, sans-serif;
-    background-color:#1A2A3A;
-    color:#e8a94c;
+    background-color:#c76921;
+    color:#1A2A3A;
     padding: 0.5em 0.75em;
     border-radius: 1em;
     font-size: 1.35em;
@@ -169,12 +176,12 @@ button:active {
 
 .input-row button{
     font-size: 1.5em;
-    background-color:#1A2A3A;
+    background-color: #0d2945;
     color:#e8a94c;
 }
 
 .controls button{
-    background-color:#1A2A3A;
+    background-color: #0d2945;
     padding: 0.25em;
     margin-top: 0.1em;
     width: 1.5em;
@@ -199,7 +206,7 @@ img{
 .progress-container{
     width: 65%;
     height: 12px;
-    background-color:#1A2A3A;
+    background-color: #0d2945;
     border-radius: 6px;
     overflow: hidden;
     margin-top: 0.5rem;
