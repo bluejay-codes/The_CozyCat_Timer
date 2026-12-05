@@ -63,8 +63,13 @@ renderFocusTasks();
 let breakSeconds = (Number(localStorage.getItem("breakMinutes")) || 5) * 60;
 let timerPhase = localStorage.getItem("timerPhase") || "focus";
 const selectedFocusMinutes = () => Number(localStorage.getItem("focusMinutes")) || 15;
+const getBreakSeconds = (phase) => {
+    if (phase === "final-break" && selectedFocusMinutes() === 30) return 10 * 60;
+    if (phase === "final-break" && selectedFocusMinutes() === 45) return 15 * 60;
+    return breakSeconds;
+};
 let totalSeconds = ["break", "intermediate-break", "final-break"].includes(timerPhase)
-    ? breakSeconds
+    ? getBreakSeconds(timerPhase)
     : timerPhase === "focus-after-break"
         ? (selectedFocusMinutes() - 15) * 60
         : [30, 45].includes(selectedFocusMinutes())
@@ -139,7 +144,7 @@ function startTimer() {
 function switchToBreak(phase) {
     timerPhase = phase;
     localStorage.setItem("timerPhase", timerPhase);
-    totalSeconds = breakSeconds;
+    totalSeconds = getBreakSeconds(phase);
     remainingSeconds = totalSeconds;
     updateDisplay();
     startTimer();

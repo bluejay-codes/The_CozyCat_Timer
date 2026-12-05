@@ -283,7 +283,7 @@ img{
 
 /* for timer.html */ 
 
-#container {
+#timer_container {
     min-height: 80vh;
     display: flex;
     flex-direction: column;
@@ -291,8 +291,14 @@ img{
     justify-content: center;
 }
 
-#container h1{
+#timer_container h1{
     text-align: center;
+    font-size: 3em;
+}
+
+#timer_container button{
+    font-size: 2em;
+    width: 100%;
 }
 
 #player-wrapper {
