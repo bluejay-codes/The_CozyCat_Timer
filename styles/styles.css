@@ -326,13 +326,15 @@ img{
 
 /* for summary.html */
 
-.summary ul{
-    list-style-type: none;
-    padding: 0;
-    margin: 0;
-}
-
-.summary li{
+.details_header {
     font-family: Gaegu, sans-serif;
     color:#C95612;
+    font-size: 2em;
+    text-decoration: underline;
 }
+
+.summary h2{
+    color:#1A2A3A;
+    font-family: Gaegu, sans-serif;
+}
+
