@@ -30,6 +30,23 @@ h1{
     margin: 0 0 0.1em;
 }
 
+h2 {
+    font-family: Gaegu, sans-serif;
+    color:#C95612;
+    font-weight: 500;
+    font-size: 2em;
+    width: 100%;
+    text-align: left;
+    margin: 0 0 0.1em;
+}
+
+p{
+    font-family: Gaegu, sans-serif;
+    color: #1A2A3A;
+    font-size: 1.5em;
+    text-align: left;
+}
+
 a {
     background-color: #0d2945;
     color:#EAD5BC;
@@ -305,4 +322,17 @@ img{
     position: fixed;
     left: -10000px;
     top: 0;
+}
+
+/* for summary.html */
+
+.summary ul{
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.summary li{
+    font-family: Gaegu, sans-serif;
+    color:#C95612;
 }
