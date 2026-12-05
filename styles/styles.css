@@ -7,7 +7,7 @@
 
 /*whole site specific */ 
 body {
-    background: #EAD5BC;
+    background-color:#EAD5BC;
     min-height: 100vh;
     min-width: 100vh;
     max-width: 600vh;
@@ -24,10 +24,9 @@ h1{
     font-family: Gaegu, sans-serif;
     color: #1A2A3A;
     font-weight: 500;
-    font-size: 3.5em;
-    line-height: 1;
+    font-size: 3em;
     width: 100%;
-    text-align: right;
+    text-align: center;
     margin: 0 0 0.1em;
 }
 
@@ -49,7 +48,10 @@ a:hover {
     text-decoration: underline;
 }
 
-/* for index.html */
+placeholder {
+    color:#e8a94c;
+    text-align: center;
+}
 
 label{
     display: block;
@@ -62,67 +64,8 @@ label{
     text-align: center;
 }
 
-.input-row {
-    display: grid;
-    align-items: center;
-    gap: 0.75em;
-    margin-top: 1em;
-    padding: 0.25em;
-}
-
-.inputs .input-row:first-child {
-    margin-top: 0.5em;
-}
-
-.input-row label {
-    margin: 0;
-    white-space: nowrap;
-}
-
-#selectMusic {
-    font-family: Gaegu, sans-serif;
-    background-color:#1A2A3A;
-    color:#e8a94c;
-    padding: 0.25em;
-    border-radius: 6em;
-    font-size: 1.35em;
-    text-align: center;
-}
-
-.task-list {
-    display: grid;
-    gap: 0.35em;
-    list-style: none;
-    margin: 0.25em 0 0;
-    padding: 0 0.5em;
-}
-
-.task-list label {
-    display: flex;
-    align-items: center;
-    gap: 0.5em;
-    margin: 0;
-    font-size: 1.35em;
-    white-space: normal;
-}
-
-.task-list input[type="checkbox"] {
-    accent-color: #C95612;
-    flex: 0 0 auto;
-    height: 1em;
-    margin: 0;
-    padding: 0;
-    width: 1em;
-}
-
-.input-row button{
-    font-size: 1.5em;
-    background-color:#1A2A3A;
-    color:#e8a94c;
-}
-
 input{
-    background-color:#C95612;
+    background-color:#e8a94c;
     color:#EAD5BC;
     font-family: Gaegu, sans-serif;
     border-radius: 1em;
@@ -148,6 +91,86 @@ button:hover {
 button:active {
     background-color:#e8a94c;
     color:#1A2A3A;
+}
+
+.navigation a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75em;
+    border-radius: 1em;
+    padding: 0.5em 0.75em;
+    background-color:#e8a94c;
+    color:#3c0d09;
+}
+/* for index.html */
+
+.input-row {
+    display: grid;
+    align-items: center;
+    gap: 0.75em;
+    margin-top: 1em;
+    padding: 0.25em;
+}
+
+.inputs .input-row:first-child {
+    margin-top: 0.5em;
+}
+
+.input-row label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+#selectMusic {
+    font-family: Gaegu, sans-serif;
+    background-color:#1A2A3A;
+    color:#e8a94c;
+    padding: 0.5em 0.75em;
+    border-radius: 1em;
+    font-size: 1.35em;
+    text-align: center;
+}
+
+.task-list {
+    display: grid;
+    gap: 0.35em;
+    list-style: none;
+    margin: 0.25em 0 0;
+    padding: 0 0.5em;
+    justify-items: center;
+}
+
+.task-list li {
+    width: 100%;
+    text-align: center;
+    font-size: 1.1em;
+    color:#1A2A3A;
+}
+
+.task-list label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    margin: 0;
+    font-size: 1.35em;
+    white-space: normal;
+}
+
+.task-list input[type="checkbox"] {
+    accent-color: #C95612;
+    flex: 0 0 auto;
+    height: 1em;
+    margin: 0;
+    padding: 0;
+    width: 1em;
+}
+
+.input-row button{
+    font-size: 1.5em;
+    background-color:#1A2A3A;
+    color:#e8a94c;
 }
 
 .controls button{
@@ -250,6 +273,9 @@ img{
     text-align: center;
 }
 
+
+/* for timer.html */ 
+
 #container {
     min-height: 80vh;
     display: flex;
@@ -259,11 +285,6 @@ img{
 }
 
 #container h1{
-    text-align: center;
-}
-
-placeholder {
-    color:#e8a94c;
     text-align: center;
 }
 
