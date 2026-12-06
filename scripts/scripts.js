@@ -337,6 +337,7 @@ function loadMusic(media, autoplay) {
                 index: media.index
             });
         }
+        if (player.setShuffle) player.setShuffle(false);
     } else if (media.videoId) {
         const method = autoplay ? player.loadVideoById : player.cueVideoById;
         if (method) method.call(player, media.videoId);
