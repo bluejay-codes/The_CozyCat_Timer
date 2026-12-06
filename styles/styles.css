@@ -203,7 +203,7 @@ ol{
 }
 
 .task-list input[type="checkbox"] {
-    accent-color: #C95612;
+    accent-color: #c76921;
     flex: 0 0 auto;
     height: 1em;
     margin: 0;
@@ -254,7 +254,7 @@ img{
 .progress-bar {
     height:100%;
     width: 0%;
-    background-color:#C95612;
+    background-color:#c76921;
     transition: width 0.3s ease;
 }
 
@@ -303,17 +303,13 @@ img{
     flex-direction: column;
 }
 
-.timer button.active {
-    background-color:#3c0d09;
-}
-
 .timer-display {
     width: 100%;
     text-align: left;
     margin-top: 1rem;
     font-family: Gaegu, sans-serif;
     font-size: 3em;
-    color:#C95612;
+    color:#c76921;
     text-align: center;
 }
 
@@ -386,7 +382,7 @@ body.summary-page {
 
 .details_header {
     font-family: Gaegu, sans-serif;
-    color:#C95612;
+    color:#c76921;
     font-size: 2em;
     text-decoration: underline;
 }
