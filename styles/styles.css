@@ -366,7 +366,13 @@ img{
     gap: 1em;
 }    
 
-.about_text p, h2 {
+.about_text h2{
+    color:#5b130d;
+    font-size: 2.5em;
+    margin-left: 1em;
+}
+
+.about_text p {
     color:#0d2945;
     max-width: 80%;
     margin-left: 1em;
