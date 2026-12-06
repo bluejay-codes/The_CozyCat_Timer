@@ -159,7 +159,6 @@ ol{
     background-color:#c76921;
     color:#1A2A3A;
     padding: 0.5em 0.75em;
-    margin-bottom: 0;
     border-radius: 1em;
     font-size: 1.25em;
     text-align: center;
@@ -218,14 +217,14 @@ ol{
     width: 60%;
     align-items: center;
     justify-content: center;
-    justify-self: center;
     background-color: #0d2945;
     color:#e8a94c;
 }
 
 .controls button{
     background-color: #0d2945;
-    padding: 0.15em;
+    padding: 0.25em;
+    margin-top: 0.1em;
     width: 1.5em;
     height: 1.5em;
     display: inline-flex;
@@ -242,7 +241,7 @@ img{
 }
 
 .container_image {
-    width: 50%;
+    width: 60%;
 }
 
 .progress-container{
@@ -251,7 +250,7 @@ img{
     background-color: #0d2945;
     border-radius: 6px;
     overflow: hidden;
-    margin-top: 1rem;
+    margin-top: 0.5rem;
     margin-bottom: 3rem;
     align-items: center;
 }
@@ -311,7 +310,7 @@ img{
 .timer-display {
     width: 100%;
     text-align: left;
-    margin-top: 0.25rem;
+    margin-top: 1rem;
     font-family: Gaegu, sans-serif;
     font-size: 3em;
     color:#c76921;
@@ -400,8 +399,8 @@ body.summary-page {
 /* for documents.html */
 
 .project_files {
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
+    gap: 1.25em;
     align-items: center;
     justify-content: center;
     width: 100%;
@@ -410,12 +409,6 @@ body.summary-page {
 .project_files a{
     background-color:#c76921;
     color:#123557;
-    font-size: 2em;
-}
-
-.project_files a:hover{
-    background-color:#5b130d;
-    color:#e8a94c;
 }
 
 /* for aboutme.html */

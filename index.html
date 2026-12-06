@@ -47,7 +47,13 @@
           </button>
 
           <div class="input-row">
-            <label for="selectMusic"> Choose a playlist!</label>
+            <label for="ytUrlInput"> Add your own Youtube URL!</label>
+            <input type="text" id="ytUrlInput" placeholder="Paste Youtube URL here" autocomplete="off">
+            <button type="button" id="loadBtn">Load Video</button>
+          </div>
+          
+          <div class="input-row">
+            <label for="selectMusic"> Or choose a playlist instead!</label>
             <select id="selectMusic">
               <option value="">Pick a Vibe :)</option>
               <option value="https://youtu.be/aI0wupYSQGo?si=RYIvoAL94gnWImYq">Classical</option>
@@ -56,12 +62,6 @@
               <option value="https://youtu.be/JA8rNFTpIdo?si=V3G4UybNkYBQIQ5a">Fusion</option>
               <option value="https://youtu.be/g--GWsRX5Q8?si=YMh5kanZj2Szn9mU">Video Game</option>
             </select>
-          </div>
-
-           <div class="input-row">
-            <label for="ytUrlInput">Or, put in your own Youtube URL!</label>
-            <input type="text" id="ytUrlInput" placeholder="Paste Youtube URL here" autocomplete="off">
-            <button type="button" id="loadBtn">Load Video</button>
           </div>
 
         <div id="player-wrapper" aria-hidden="true">

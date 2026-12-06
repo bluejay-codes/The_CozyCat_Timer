@@ -407,6 +407,15 @@ if (playerElement) {
                         if (action === "restart") restartMusic(false);
                         if (action === "restart-and-play") restartMusic(true);
                     }
+                },
+                onStateChange: (event) => {
+                    if (
+                        sessionStorage.getItem("musicPlaylistId") &&
+                        (event.data === YT.PlayerState.CUED || event.data === YT.PlayerState.PLAYING) &&
+                        player.setShuffle
+                    ) {
+                        player.setShuffle(false);
+                    }
                 }
             }
         });
