@@ -217,6 +217,7 @@ ol{
     width: 60%;
     align-items: center;
     justify-content: center;
+    justify-self: center;
     background-color: #0d2945;
     color:#e8a94c;
 }
@@ -295,7 +296,7 @@ img{
     display: flex;
     justify-content: center;
     gap: 1.25em; 
-    margin-top: 1.5em;
+    margin-top: 0.5em;
 }
 
 .timer {
@@ -310,7 +311,7 @@ img{
 .timer-display {
     width: 100%;
     text-align: left;
-    margin-top: 1rem;
+    margin-top: 0.1rem;
     font-family: Gaegu, sans-serif;
     font-size: 3em;
     color:#c76921;
