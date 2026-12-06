@@ -127,6 +127,13 @@ button:active {
     background-color:#c76921;
     color:#123557;
 }
+
+ol{
+    font-family: Gaegu, sans-serif;
+    color:#1A2A3A;
+    font-size: 1.5em;
+    text-align: left;
+}
 /* for index.html */
 
 .input-row {
@@ -337,4 +344,3 @@ img{
     color:#1A2A3A;
     font-family: Gaegu, sans-serif;
 }
-
