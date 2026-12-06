@@ -344,3 +344,17 @@ img{
     color:#1A2A3A;
     font-family: Gaegu, sans-serif;
 }
+
+.project_files {
+    display: inline-flex;
+    gap: 1.25em;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.project_files a{
+    background-color:#c76921;
+    color:#123557;
+}
+
