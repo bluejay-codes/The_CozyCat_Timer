@@ -66,7 +66,7 @@ a:hover {
 }
 
 placeholder {
-    color:#e8a94c;
+    color:#1A2A3A;
     text-align: center;
 }
 
@@ -357,4 +357,32 @@ img{
     background-color:#c76921;
     color:#123557;
 }
+
+.about_container {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+}    
+
+.about_text p, h2 {
+    color:#0d2945;
+    max-width: 80%;
+    margin-left: 1em;
+}
+
+.about_text a{
+    display: inline-flex;
+    color:#c76921;
+    font-size: 1.5em;
+    margin-left: 1em;
+    gap: 1em;
+}
+
+.about_text a:hover{
+    background-color:#5b130d;
+    color:#e8a94c;
+}
+
 
