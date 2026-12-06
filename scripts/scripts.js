@@ -96,9 +96,7 @@ let totalSeconds = ["break", "intermediate-break", "final-break"].includes(timer
     ? getBreakSeconds(timerPhase)
     : timerPhase === "focus-after-break"
         ? (selectedFocusMinutes() - 15) * 60
-        : [30, 45].includes(selectedFocusMinutes())
-            ? 15 * 60
-            : selectedFocusMinutes() * 60;
+        : selectedFocusMinutes() * 60;
 let remainingSeconds = totalSeconds;
 let timerInterval = null;
 let player = null;
@@ -145,13 +143,8 @@ function startTimer() {
                 return;
             }
 
-            if (timerPhase === "focus" && [30, 45].includes(selectedFocusMinutes())) {
-                switchToBreak("intermediate-break");
-                return;
-            }
-
             if (
-                (timerPhase === "focus" && [5, 10, 15].includes(selectedFocusMinutes())) ||
+                (timerPhase === "focus" && [5, 10, 15, 30, 45].includes(selectedFocusMinutes())) ||
                 timerPhase === "focus-after-break"
             ) {
                 pauseTimer();
@@ -238,7 +231,7 @@ function updateFocusButtonStates(minutes = Number(localStorage.getItem("focusMin
 document.querySelectorAll(".timer button").forEach((button) => {
     button.addEventListener("click", () => {
         const minutes = Number(button.dataset.minutes);
-        totalSeconds = [30, 45].includes(minutes) ? 15 * 60 : minutes * 60;
+        totalSeconds = minutes * 60;
         remainingSeconds = totalSeconds;
         timerPhase = "focus";
         localStorage.setItem("focusMinutes", String(minutes));
