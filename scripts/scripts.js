@@ -3,18 +3,28 @@
 const taskForm = document.getElementById("task-form");
 const taskInput = document.getElementById("task");
 const taskList = document.getElementById("task-list");
+const clearCompletedTasksButton = document.getElementById("clear-completed-tasks");
 const savedFocusTasks = localStorage.getItem("focusTasks");
 const legacyTask = localStorage.getItem("taskDescription")?.trim();
-const focusTasks = savedFocusTasks
+let focusTasks = savedFocusTasks
     ? JSON.parse(savedFocusTasks)
     : legacyTask
         ? [legacyTask]
         : [];
 
-if (!Array.isArray(focusTasks) || !focusTasks.every((task) => typeof task === "string")) {
+if (
+    !Array.isArray(focusTasks) ||
+    !focusTasks.every((task) =>
+        typeof task === "string" ||
+        (task && typeof task.text === "string" && typeof task.completed === "boolean")
+    )
+) {
     throw new Error("Saved focus checklist is invalid.");
 }
 
+focusTasks = focusTasks.map((task) =>
+    typeof task === "string" ? { text: task, completed: false } : task
+);
 localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
 localStorage.removeItem("taskDescription");
 
@@ -22,24 +32,30 @@ function renderFocusTasks() {
     if (!taskList) return;
     taskList.replaceChildren();
 
-    focusTasks.forEach((task, index) => {
+    focusTasks.forEach((task) => {
         const item = document.createElement("li");
         const label = document.createElement("label");
         const checkbox = document.createElement("input");
         const text = document.createElement("span");
 
         checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        text.textContent = task.text;
+        text.classList.toggle("completed", task.completed);
         checkbox.addEventListener("change", () => {
-            focusTasks.splice(index, 1);
+            task.completed = checkbox.checked;
+            text.classList.toggle("completed", task.completed);
             localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
-            renderFocusTasks();
         });
 
-        text.textContent = task;
         label.append(checkbox, text);
         item.append(label);
         taskList.append(item);
     });
+
+    if (clearCompletedTasksButton) {
+        clearCompletedTasksButton.disabled = !focusTasks.some((task) => task.completed);
+    }
 }
 
 if (taskForm && taskInput) {
@@ -48,11 +64,19 @@ if (taskForm && taskInput) {
         const task = taskInput.value.trim();
         if (!task) return;
 
-        focusTasks.push(task);
+        focusTasks.push({ text: task, completed: false });
         localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
         renderFocusTasks();
         taskInput.value = "";
         taskInput.focus();
+    });
+}
+
+if (clearCompletedTasksButton) {
+    clearCompletedTasksButton.addEventListener("click", () => {
+        focusTasks = focusTasks.filter((task) => !task.completed);
+        localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
+        renderFocusTasks();
     });
 }
 
@@ -130,6 +154,9 @@ function startTimer() {
                 (timerPhase === "focus" && [5, 10, 15].includes(selectedFocusMinutes())) ||
                 timerPhase === "focus-after-break"
             ) {
+                pauseTimer();
+                pauseMusic();
+                alert("You Did It! Now for a well deserved break");
                 switchToBreak("final-break");
                 return;
             }
