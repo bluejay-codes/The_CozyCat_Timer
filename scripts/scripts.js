@@ -102,6 +102,7 @@ let timerInterval = null;
 let player = null;
 let playerReady = false;
 let pendingMusicAction = null;
+let playlistNeedsPlaybackLoad = Boolean(sessionStorage.getItem("musicPlaylistId"));
 
 const timerDisplay = document.getElementById("timer");
 const progressBar = document.getElementById("progress-bar");
@@ -201,8 +202,13 @@ function playMusic() {
         pendingMusicAction = "play";
         return;
     }
-    if (sessionStorage.getItem("musicPlaylistId") && player.setShuffle) {
-        player.setShuffle(false);
+    if (sessionStorage.getItem("musicPlaylistId")) {
+        if (playlistNeedsPlaybackLoad) {
+            playlistNeedsPlaybackLoad = false;
+            loadMusic(getSavedMusic(), true);
+            return;
+        }
+        if (player.setShuffle) player.setShuffle(false);
     }
     if (player.playVideo) player.playVideo();
 }
@@ -324,12 +330,11 @@ function saveMusic(media) {
     sessionStorage.setItem("musicVideoId", media.videoId || "");
     sessionStorage.setItem("musicPlaylistId", media.listId || "");
     sessionStorage.setItem("musicPlaylistIndex", String(media.index));
+    playlistNeedsPlaybackLoad = Boolean(media.listId);
 }
 
 function loadMusic(media, autoplay) {
     if (!playerReady) return;
-
-    if (player.stopVideo) player.stopVideo();
 
     if (media.listId) {
         const method = autoplay ? player.loadPlaylist : player.cuePlaylist;
