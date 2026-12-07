@@ -201,6 +201,9 @@ function playMusic() {
         pendingMusicAction = "play";
         return;
     }
+    if (sessionStorage.getItem("musicPlaylistId") && player.setShuffle) {
+        player.setShuffle(false);
+    }
     if (player.playVideo) player.playVideo();
 }
 
