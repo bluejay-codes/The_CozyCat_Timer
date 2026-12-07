@@ -379,12 +379,7 @@ body.summary-page {
     text-align: left;
 }
 
-.summary-page .summary accordion {
-    display: block;
-}
-
 .summary-page .summary .answer {
-    max-width: 65ch;
     margin-inline: auto;
 }
 
@@ -401,6 +396,53 @@ body.summary-page {
 }
 
 .summary h2{
+    color:#1A2A3A;
+    font-family: Gaegu, sans-serif;
+}
+
+/* for faq.html */
+
+body.faq-page {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem;
+    justify-content: flex-start;
+}
+
+.faq h1,
+.faq .summary {
+    width: min(100%, 60rem);
+}
+
+.faq .summary {
+    text-align: left;
+}
+
+.faq .summary h2,
+.faq .summary p {
+    text-align: left;
+}
+
+.summary-page .summary .answer {
+    margin-inline: auto;
+}
+
+.summary-page .summary ol {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.details_header {
+    font-family: Gaegu, sans-serif;
+    color:#c76921;
+    font-size: 2em;
+    text-decoration: underline;
+}
+
+.faq h2{
     color:#1A2A3A;
     font-family: Gaegu, sans-serif;
 }
