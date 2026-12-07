@@ -53,14 +53,14 @@ a {
     border-radius: 1em;
     padding: 0.25em 0.75em;
     font-family: Gaegu, sans-serif;
-    font-size: 1.25em;
+    font-size: 1.5em;
     margin-bottom: 1em;
     text-align: center;
     justify-content: center;
 }
 
 a:hover {
-    background-color:#C95612;
+    background-color:#5b130d;
     color:#e8a94c;
     text-decoration: underline;
 }
@@ -75,7 +75,7 @@ label{
     display: block;
     margin-top: 0.5em;
     margin-bottom: 0.3rem;
-    font-size: 1.25em; 
+    font-size: 1.5em; 
     font-family: Gaegu, sans-serif;
     color:#1A2A3A;
     cursor: pointer; 
@@ -83,8 +83,8 @@ label{
 }
 
 input{
-    background-color:#c76921;
-    color:#123557;
+    background-color:#5b130d;
+    color:#e8a94c;
     font-family: Gaegu, sans-serif;
     border-radius: 1em;
     padding: 0.5em 0.75em;
@@ -125,8 +125,8 @@ button:active {
     gap: 0.75em;
     border-radius: 1em;
     padding: 0.5em 0.75em;
-    background-color:#c76921;
-    color:#123557;
+    background-color:#5b130d;
+    color:#c76921;
 }
 
 ol{
@@ -164,8 +164,8 @@ ul{
 
 #selectMusic {
     font-family: Gaegu, sans-serif;
-    background-color:#c76921;
-    color:#1A2A3A;
+    background-color:#5b130d;
+    color:#e8a94c;
     padding: 0.5em 0.75em;
     border-radius: 1em;
     font-size: 1.25em;
