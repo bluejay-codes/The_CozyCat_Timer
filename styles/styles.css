@@ -69,6 +69,7 @@ placeholder {
     color:#1A2A3A;
     text-align: center;
     font-size: 1em;
+    height: 1.2em;
 }
 
 label{
@@ -87,7 +88,10 @@ input{
     color:#e8a94c;
     font-family: Gaegu, sans-serif;
     border-radius: 1em;
-    padding: 0.5em 0.75em;
+    padding: 0.6em;
+    height: 1.2em;
+    width: 70%;
+    justify-self: center;
     font-size: 1.2em;
     text-align: center;
 }
@@ -170,6 +174,8 @@ ul{
     border-radius: 1em;
     font-size: 1.25em;
     text-align: center;
+    width: 80%;
+    justify-self: center;
 }
 
 .task-list {
@@ -195,10 +201,10 @@ ul{
 .clear-completed-tasks {
     display: block;
     margin: 0.5em auto 0;
-    padding: 0.25em 0.75em;
+    padding: 0.5em 0.8em;
     font-size: 1.25em;
-    background-color: #0d2945;
-    color: #e8a94c;
+    background-color: #e8a94c;
+    color: #0d2945;
 }
 
 .task-list label {
@@ -216,8 +222,10 @@ ul{
     flex: 0 0 auto;
     height: 1em;
     margin: 0;
-    padding: 0;
-    width: 1em;
+    padding-top: 5em;
+    padding-bottom: 5em;
+    width: 0.75em;
+    max-width: 80%;
 }
 
 .input-row button{
@@ -231,7 +239,7 @@ ul{
 }
 
 .controls button{
-    background-color: #0d2945;
+    background-color: #e8a94c;
     padding: 0.25em;
     margin-top: 0.1em;
     width: 1.5em;
@@ -242,7 +250,7 @@ ul{
 }
 
 .controls button:active {
-    background-color:#e8a94c;
+    background-color:#123557;
 }
 
 img{
@@ -468,12 +476,24 @@ body.faq-page {
 
 
 .about_container {
-    display: inline-flex;
+    display: flex;
     max-width: 100%;
     align-items: center;
     justify-content: center;
     gap: 1em;
-}    
+    margin-block-start: inherit;
+    margin-left: 3em;
+}  
+
+.about_container img{
+    width: 125%;
+}
+
+.about_text {
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+}
 
 .about_text h2{
     color:#5b130d;
@@ -499,6 +519,3 @@ body.faq-page {
     background-color:#5b130d;
     color:#e8a94c;
 }
-
-
-
