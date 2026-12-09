@@ -334,6 +334,121 @@ img{
     text-align: center;
 }
 
+/* Responsive home page */
+.home-page,
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-page {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    justify-content: flex-start;
+}
+
+.home-page h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.home-page .container {
+    display: flex;
+    width: min(100%, 72rem);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.home-page .container_image {
+    display: block;
+    width: 60%;
+    max-width: 40rem;
+    height: auto;
+}
+
+.home-page .options {
+    flex: 1;
+    min-width: 0;
+    align-items: stretch;
+}
+
+.home-page .inputs,
+.home-page .input-row {
+    width: 100%;
+}
+
+.home-page .input-row label {
+    white-space: normal;
+}
+
+.home-page .input-row input,
+.home-page #selectMusic {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    height: auto;
+}
+
+.home-page .input-row button {
+    width: 100%;
+    min-height: 3rem;
+}
+
+.home-page .controls button {
+    flex: 0 0 3rem;
+    margin-top: 1rem;
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+}
+
+.home-page .controls img {
+    width: 2rem;
+    max-width: 100%;
+}
+
+.home-page .progress-container {
+    width: min(100%, 72rem);
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.home-page .navigation {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.home-page .navigation a {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+    .home-page .container {
+        flex-direction: column;
+    }
+
+    .home-page .container_image {
+        width: min(100%, 28rem);
+    }
+
+    .home-page .options {
+        width: 100%;
+    }
+
+    .home-page .input-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-page .navigation a {
+        flex: 1 1 9rem;
+    }
+}
+
 
 /* for timer.html */ 
 
