@@ -519,6 +519,40 @@ img{
     }
 }
 
+/* for responsive layout documents.html */
+
+.documents,
+.documents * {
+    box-sizing: border-box;
+}
+
+.documents {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    justify-content: flex-start;
+}
+
+.documents h1 {
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 760px) {
+    .documents .project_files {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .documents .project_files {
+        width: min(100%, 30rem);
+    }
+}
+
 /* for timer.html */ 
 
 #timer_container {
