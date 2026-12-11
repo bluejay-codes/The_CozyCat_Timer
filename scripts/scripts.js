@@ -102,6 +102,7 @@ let timerInterval = null;
 let player = null;
 let playerReady = false;
 let pendingMusicAction = null;
+let pendingPlaylistPlayback = false;
 let playlistNeedsPlaybackLoad = Boolean(sessionStorage.getItem("musicPlaylistId"));
 
 const timerDisplay = document.getElementById("timer");
@@ -337,7 +338,8 @@ function loadMusic(media, autoplay) {
     if (!playerReady) return;
 
     if (media.listId) {
-        const method = autoplay ? player.loadPlaylist : player.cuePlaylist;
+        pendingPlaylistPlayback = autoplay;
+        const method = player.cuePlaylist;
         if (method) {
             method.call(player, {
                 listType: "playlist",
@@ -345,13 +347,13 @@ function loadMusic(media, autoplay) {
                 index: media.index
             });
         }
-        if (player.setShuffle) player.setShuffle(false);
     } else if (media.videoId) {
+        pendingPlaylistPlayback = false;
         const method = autoplay ? player.loadVideoById : player.cueVideoById;
         if (method) method.call(player, media.videoId);
     }
 
-    if (autoplay && player.playVideo) player.playVideo();
+    if (!media.listId && autoplay && player.playVideo) player.playVideo();
 }
 
 function getSavedMusic() {
@@ -423,6 +425,10 @@ if (playerElement) {
                         player.setShuffle
                     ) {
                         player.setShuffle(false);
+                    }
+                    if (event.data === YT.PlayerState.CUED && pendingPlaylistPlayback) {
+                        pendingPlaylistPlayback = false;
+                        if (player.playVideo) player.playVideo();
                     }
                 }
             }
