@@ -46,6 +46,9 @@ function renderFocusTasks() {
             task.completed = checkbox.checked;
             text.classList.toggle("completed", task.completed);
             localStorage.setItem("focusTasks", JSON.stringify(focusTasks));
+            if (clearCompletedTasksButton) {
+                clearCompletedTasksButton.disabled = !focusTasks.some((task) => task.completed);
+            }
         });
 
         label.append(checkbox, text);
