@@ -236,12 +236,22 @@ function restartMusic(shouldPlay) {
 }
 
 function updateFocusButtonStates(minutes = Number(localStorage.getItem("focusMinutes")) || 15) {
-    document.querySelectorAll(".timer button").forEach((button) => {
+    document.querySelectorAll(".timer button, .focus-time-options button").forEach((button) => {
         button.classList.toggle("active", Number(button.dataset.minutes) === minutes);
     });
 }
 
-document.querySelectorAll(".timer button").forEach((button) => {
+const focusTimeOptions = document.getElementById("focus-time-options");
+const focusTimeToggle = document.getElementById("focus-time-toggle");
+
+if (focusTimeToggle && focusTimeOptions) {
+    focusTimeToggle.addEventListener("click", () => {
+        focusTimeOptions.hidden = !focusTimeOptions.hidden;
+        focusTimeToggle.setAttribute("aria-expanded", String(!focusTimeOptions.hidden));
+    });
+}
+
+document.querySelectorAll(".timer button, .focus-time-options button").forEach((button) => {
     button.addEventListener("click", () => {
         const minutes = Number(button.dataset.minutes);
         totalSeconds = minutes * 60;
@@ -251,9 +261,16 @@ document.querySelectorAll(".timer button").forEach((button) => {
         localStorage.setItem("timerPhase", timerPhase);
         updateFocusButtonStates(minutes);
 
-        localStorage.setItem("timerRunning", "false");
-        localStorage.removeItem("timerEndTime");
+        pauseTimer();
         localStorage.removeItem("startMusicOnReturn");
+
+        if (focusTimeOptions) {
+            updateDisplay();
+            focusTimeOptions.hidden = true;
+            focusTimeToggle.setAttribute("aria-expanded", "false");
+            return;
+        }
+
         window.location.href = "index.html";
     });
 });
@@ -279,7 +296,7 @@ if (resetBtn) {
     });
 }
 
-const onTimerPage = Boolean(document.querySelector(".timer"));
+const onTimerPage = Boolean(document.getElementById("timer_container"));
 if (!onTimerPage) {
     const running = localStorage.getItem("timerRunning") === "true";
     const endTime = Number(localStorage.getItem("timerEndTime"));

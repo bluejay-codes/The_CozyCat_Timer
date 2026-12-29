@@ -125,6 +125,7 @@ button:active {
 .navigation a{
     display: inline-flex;
     align-items: center;
+    font-size: 1.25em;
     justify-content: center;
     gap: 0.75em;
     border-radius: 1em;
@@ -180,9 +181,9 @@ ul{
 
 .task-list {
     display: grid;
-    gap: 0.35em;
+    gap: 0.1rem;
     list-style: none;
-    margin: 0.25em 0 0;
+    margin: 0.15em 0 0;
     padding: 0 0.5em;
     justify-items: center;
 }
@@ -242,8 +243,8 @@ ul{
     background-color: #e8a94c;
     padding: 0.25em;
     margin-top: 0.1em;
-    width: 1.5em;
-    height: 1.5em;
+    width: 1.75em;
+    height: 1.75em;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -295,11 +296,26 @@ img{
 
 .time {
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
 }
 
 .time-selection {
     margin-bottom: 0;
+    font-size: 1.5em;
+}
+
+.focus-time-options:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.5em;
+    width: 100%;
+    margin-top: 0.5em;
+}
+
+.focus-time-options button {
+    font-size: 1em;
 }
 
 .inputs {
@@ -327,7 +343,7 @@ img{
 .timer-display {
     width: 100%;
     text-align: left;
-    margin-top: 0.1rem;
+    margin-top: 0.25rem;
     font-family: Gaegu, sans-serif;
     font-size: 3em;
     color:#c76921;
@@ -350,12 +366,6 @@ img{
     justify-content: flex-start;
 }
 
-.home-page h1 {
-    font-size: clamp(2rem, 6vw, 4rem);
-    line-height: 1.1;
-    margin-bottom: 1rem;
-}
-
 .home-page .container {
     display: flex;
     width: min(100%, 72rem);
@@ -365,8 +375,8 @@ img{
 
 .home-page .container_image {
     display: block;
-    width: 60%;
-    max-width: 40rem;
+    width: 65%;
+    max-width: 50rem;
     height: auto;
 }
 
@@ -407,7 +417,7 @@ img{
 }
 
 .home-page .controls img {
-    width: 2rem;
+    width: 1.5rem;
     max-width: 100%;
 }
 
@@ -424,7 +434,7 @@ img{
 
 .home-page .navigation a {
     margin-bottom: 0;
-    font-size: 1rem;
+    font-size: 1.25rem;
 }
 
 @media (max-width: 700px) {

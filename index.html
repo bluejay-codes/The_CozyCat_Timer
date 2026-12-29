@@ -30,16 +30,21 @@
   <body class="home-page">
     <!-- YOUR HTML GOES HERE -->
 
-    <h1>The Cozy Cat Clock</h1>
-
     <div class="container">
       <img class="container_image" src="images/Dream 4.gif" alt="A cozy cat relaxing by a window">
       
       <div class="options">
         <div class="time">
-          <a class="time-selection" href="timer.html">
-            <span class="title">Select your Focus Time</span>
-          </a>
+          <button type="button" class="time-selection" id="focus-time-toggle" aria-expanded="false" aria-controls="focus-time-options">
+            Select your Focus Time
+          </button>
+          <div class="focus-time-options" id="focus-time-options" hidden>
+            <button type="button" data-minutes="5">5 min focus, 5 min break</button>
+            <button type="button" data-minutes="10">10 min focus, 5 min break</button>
+            <button type="button" data-minutes="15">15 min focus, 5 min break</button>
+            <button type="button" data-minutes="30">30 min focus, 10 min break</button>
+            <button type="button" data-minutes="45">45 min focus, 15 min break</button>
+          </div>
         </div>
 
         <div id="timer" class="timer-display">15:00</div>
@@ -67,7 +72,8 @@
               <option value="">Pick a Vibe :)</option>
               <option value="https://youtu.be/aI0wupYSQGo?si=RYIvoAL94gnWImYq">Classical</option>
               <option value="https://youtu.be/dVtT1CznO6M?si=f565PE5a0G_TWrmx">Guitar</option>
-              <option value="https://youtu.be/AsqyGaCT9wc?si=u1_AAjPbVjKgLz8L">Jazz</option>
+              <option value="https://youtu.be/BQmTWYlH3Ss?si=n5l3FGAtVPM33lQc">Aquarium</option>
+              <option value="https://youtu.be/3wPfc0iyGiI?si=Adn40SkR5l7xqcso">Jazz</option>
               <option value="https://youtu.be/JA8rNFTpIdo?si=V3G4UybNkYBQIQ5a">Fusion</option>
               <option value="https://youtu.be/g--GWsRX5Q8?si=YMh5kanZj2Szn9mU">Video Game</option>
             </select>
