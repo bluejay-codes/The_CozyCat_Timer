@@ -105,6 +105,7 @@ let timerInterval = null;
 let player = null;
 let playerReady = false;
 let pendingMusicAction = null;
+let pendingMusicLoadAutoplay = false;
 let pendingPlaylistPlayback = false;
 let playlistNeedsPlaybackLoad = Boolean(sessionStorage.getItem("musicPlaylistId"));
 
@@ -243,11 +244,35 @@ function updateFocusButtonStates(minutes = Number(localStorage.getItem("focusMin
 
 const focusTimeOptions = document.getElementById("focus-time-options");
 const focusTimeToggle = document.getElementById("focus-time-toggle");
+const musicOptions = document.getElementById("music-options");
+const musicToggle = document.getElementById("music-time-toggle");
 
 if (focusTimeToggle && focusTimeOptions) {
     focusTimeToggle.addEventListener("click", () => {
         focusTimeOptions.hidden = !focusTimeOptions.hidden;
         focusTimeToggle.setAttribute("aria-expanded", String(!focusTimeOptions.hidden));
+    });
+}
+
+if (musicToggle && musicOptions) {
+    musicToggle.addEventListener("click", () => {
+        musicOptions.hidden = !musicOptions.hidden;
+        musicToggle.setAttribute("aria-expanded", String(!musicOptions.hidden));
+    });
+
+    musicOptions.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+            const media = parseYouTubeUrl(button.value);
+            if (!media) {
+                alert("This music option has an invalid YouTube URL.");
+                return;
+            }
+
+            saveMusic(media);
+            loadMusic(media, true);
+            musicOptions.hidden = true;
+            musicToggle.setAttribute("aria-expanded", "false");
+        });
     });
 }
 
@@ -320,7 +345,6 @@ const defaultVideoId = "jfKfPfyJRdk";
 const playerElement = document.getElementById("player");
 const loadVideoBtn = document.getElementById("loadBtn");
 const youtubeUrlInput = document.getElementById("ytUrlInput");
-const musicSelect = document.getElementById("selectMusic");
 localStorage.removeItem("musicVideoId");
 localStorage.removeItem("musicPlaylistId");
 localStorage.removeItem("musicPlaylistIndex");
@@ -355,7 +379,10 @@ function saveMusic(media) {
 }
 
 function loadMusic(media, autoplay) {
-    if (!playerReady) return;
+    if (!playerReady) {
+        pendingMusicLoadAutoplay = autoplay;
+        return;
+    }
 
     if (media.listId) {
         pendingPlaylistPlayback = autoplay;
@@ -397,21 +424,6 @@ if (loadVideoBtn && youtubeUrlInput) {
     });
 }
 
-if (musicSelect) {
-    musicSelect.addEventListener("change", () => {
-        const media = parseYouTubeUrl(musicSelect.value);
-        if (!media) {
-            if (musicSelect.value) {
-                alert("Please select a valid YouTube video or playlist URL.");
-            }
-            return;
-        }
-
-        saveMusic(media);
-        loadMusic(media, false);
-    });
-}
-
 if (playerElement) {
     window.onYouTubeIframeAPIReady = () => {
         player = new YT.Player("player", {
@@ -426,7 +438,8 @@ if (playerElement) {
                     const savedVideoId = sessionStorage.getItem("musicVideoId");
                     const savedPlaylistId = sessionStorage.getItem("musicPlaylistId");
                     if (savedVideoId || savedPlaylistId) {
-                        loadMusic(getSavedMusic(), false);
+                        loadMusic(getSavedMusic(), pendingMusicLoadAutoplay);
+                        pendingMusicLoadAutoplay = false;
                     }
 
                     if (pendingMusicAction) {
